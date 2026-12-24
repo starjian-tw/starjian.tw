@@ -1,5 +1,5 @@
 baseURL = "https://starjian.tw/"
-languageCode = "zh-tw"
+locale = "zh-tw"
 defaultContentLanguage = "zh-tw"
 title = "星鑑｜有據可鑑的紫微斗數"
 theme = "PaperMod"
