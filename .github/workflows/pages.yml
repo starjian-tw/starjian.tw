@@ -21,13 +21,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # 佈景與 Hugo 都固定版本，免得上游改版讓發布失敗；要升級時兩個一起試建過再換
       - name: Fetch PaperMod theme
-        run: git clone --depth 1 https://github.com/adityatelange/hugo-PaperMod.git themes/PaperMod
+        run: |
+          git init -q themes/PaperMod
+          git -C themes/PaperMod fetch -q --depth 1 https://github.com/adityatelange/hugo-PaperMod.git 2ede2cdb9cdbfffdf2419a40d238bc80dd87c227
+          git -C themes/PaperMod checkout -q FETCH_HEAD
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "latest"
+          hugo-version: "0.173.0"
           extended: true
 
       - name: Setup Pages
